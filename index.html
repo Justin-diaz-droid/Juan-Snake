@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Juan Snake</title>
+    <title>Snake Game - Fixed</title>
     <style>
         body {
             display: flex;
@@ -27,7 +27,7 @@
 </head>
 <body>
 
-    <h1>Snake Image Head</h1>
+    <h1>Snake Game</h1>
     <div class="score" id="scoreVal">Score: 0</div>
     <canvas id="snakeGame" width="400" height="400"></canvas>
 
@@ -45,7 +45,8 @@
 
         // --- IMAGE SETUP ---
         const headImg = new Image();
-        headImg.src = 'images/head.png'; // This looks for the folder and file
+        // Updated to match your folder name: "image"
+        headImg.src = 'image/head.png'; 
 
         let snake = [
             {x: 10, y: 10}, 
@@ -56,7 +57,7 @@
         let foodX = 5;
         let foodY = 5;
 
-        // Start game
+        // Start the game
         main();
         createFood();
 
@@ -87,14 +88,16 @@
         function drawSnake() {
             snake.forEach((part, index) => {
                 if (index === 0) {
-                    // IF IMAGE IS LOADED, USE IMAGE. OTHERWISE, USE GREEN SQUARE.
+                    // Head logic
                     if (headImg.complete && headImg.naturalWidth !== 0) {
                         ctx.drawImage(headImg, part.x * gridSize, part.y * gridSize, gridSize, gridSize);
                     } else {
-                        ctx.fillStyle = "#2ecc71"; 
+                        // Fallback if image is missing or path is wrong
+                        ctx.fillStyle = "#2ecc71";
                         ctx.fillRect(part.x * gridSize, part.y * gridSize, gridSize, gridSize);
                     }
                 } else {
+                    // Body logic
                     ctx.fillStyle = "#27ae60";
                     ctx.fillRect(part.x * gridSize, part.y * gridSize, gridSize - 2, gridSize - 2);
                 }
@@ -104,7 +107,7 @@
         function advanceSnake() {
             const head = { x: snake[0].x + dx, y: snake[0].y + dy };
             
-            // Only move if a direction has been pressed
+            // Only move if a direction is actually set
             if (dx !== 0 || dy !== 0) {
                 snake.unshift(head);
                 if (snake[0].x === foodX && snake[0].y === foodY) {
@@ -118,25 +121,29 @@
         }
 
         function didGameEnd() {
+            // Don't end game if we haven't started moving
             if (dx === 0 && dy === 0) return false;
+
+            // Hit walls
             const hitLeftWall = snake[0].x < 0;
             const hitRightWall = snake[0].x > tileCount - 1;
             const hitTopWall = snake[0].y < 0;
             const hitBottomWall = snake[0].y > tileCount - 1;
 
-            // Check if snake hit itself
+            // Hit self
+            let hitSelf = false;
             for (let i = 4; i < snake.length; i++) {
-                if (snake[i].x === snake[0].x && snake[i].y === snake[0].y) return true;
+                if (snake[i].x === snake[0].x && snake[i].y === snake[0].y) {
+                    hitSelf = true;
+                    break;
+                }
             }
 
-            return hitLeftWall || hitRightWall || hitTopWall || hitBottomWall;
+            return hitLeftWall || hitRightWall || hitTopWall || hitBottomWall || hitSelf;
         }
 
         function createFood() {
             foodX = Math.floor(Math.random() * tileCount);
             foodY = Math.floor(Math.random() * tileCount);
-        }
-
-        function drawFood() {
-            ctx.fillStyle = "#e74c3c";
-            ctx.fillRect(foodX *
+            // Make sure food doesn't spawn on snake body
+            snake.forEach(function isFoodOnSnake
