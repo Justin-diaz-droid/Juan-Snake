@@ -1,18 +1,31 @@
-# 🍎 Snake Game — But You're juan
+# 🍎 Durr Durr Juan — Snake Game
 
 Open `index.html` in a browser to play.
 
 ## Controls
-- **Arrow keys** or **WASD** — move
-- **Space** — pause, or restart after game over
+- **Arrow keys / WASD / swipe** — move
+- **Space** — pause, or play again after game over
+- **Esc** — back to the main menu
+- On the main menu, arrow keys pick a button and Enter selects it
 
-## Custom head
-Drop your picture into `assets/head.png` and it becomes the snake's head.
+## Modes
+| Mode | What's different |
+|---|---|
+| 🐢 Easy | Slow snake, walls wrap around |
+| 🍎 Normal | Classic snake |
+| 🔥 Hard | Fast, speeds up, rocks drop with every apple |
+| ♾️ Endless | Can't die; biting yourself chops off your tail |
+| 🍽️ Feast | Five apples at once |
+| 🌀 Portal | Two pairs of portals teleport you |
+| 🗿 Tomb Run | Slide until you hit a wall, grab coins, dodge spikes, reach the exit before the lava rises |
 
+High scores are saved per mode in your browser.
+
+## Custom pictures
 ```
 Juan-Snake-main/
 ├── index.html
-├── README.md
 └── assets/
-    └── head.png   ← your snake head goes here
+    ├── head.png    ← your snake head (required for the custom look)
+    └── apple.png   ← optional: a real apple photo replaces the drawn apple
 ```

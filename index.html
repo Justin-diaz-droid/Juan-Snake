@@ -3,201 +3,905 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Juan Snake</title>
+<title>Durr Durr Juan — Snake</title>
 <style>
-  body{display:flex;flex-direction:column;align-items:center;background:#fafafa;color:#202124;font-family:Arial,Helvetica,sans-serif;margin-top:30px}
-  h1{margin:0 0 6px}
-  #score{margin-bottom:10px;font-size:18px}
-  canvas{border:2px solid #e0e0e0;background:#fff;max-width:95vw;height:auto}
-  .hint{margin-top:8px;color:#5f6368;font-size:14px}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       background:#1c2b12;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#fff;user-select:none}
+  #wrap{width:min(612px,96vw);border-radius:10px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+  #bar{display:flex;align-items:center;justify-content:space-between;gap:10px;height:56px;padding:0 14px;background:#4a752c}
+  #bar h1{font-size:18px;margin:0;white-space:nowrap}
+  #stats{display:flex;gap:16px;font-size:18px;font-weight:600;white-space:nowrap}
+  #bar button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:6px;padding:7px 12px;font-size:14px;cursor:pointer}
+  #bar button:hover{background:rgba(255,255,255,.28)}
+  #stage{position:relative;background:#578a34;padding:0}
+  canvas{display:block;width:100%;height:auto;touch-action:none}
+  .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+           background:rgba(20,35,12,.82);padding:16px;overflow:auto;text-align:center}
+  .overlay[hidden]{display:none}
+  .overlay h2{margin:0 0 12px;font-size:26px}
+  #modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:520px}
+  .mode{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;color:#202124;border:0;border-radius:10px;
+        padding:10px 12px;cursor:pointer;font:inherit;transition:transform .1s,box-shadow .1s}
+  .mode:hover,.mode:focus-visible{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.3);outline:none}
+  .mode .ic{font-size:28px;width:36px;text-align:center}
+  .mode b{display:block;font-size:16px}
+  .mode small{display:block;color:#5f6368;font-size:12px;line-height:1.3}
+  .mode .best{color:#4a752c;font-weight:600}
+  .mode.wide{grid-column:1/-1}
+  .tip{opacity:.8;font-size:13px;margin:12px 0 0}
+  .big{font-size:20px;margin:4px 0}
+  .btns{display:flex;gap:10px;margin-top:14px}
+  .btns button{border:0;border-radius:8px;padding:10px 18px;font-size:16px;font-weight:600;cursor:pointer}
+  .primary{background:#4e7cf6;color:#fff}.secondary{background:#fff;color:#202124}
+  #newbest{color:#ffd60a;font-weight:700}
+  .back{margin-top:12px;background:#fff;color:#202124;border:0;border-radius:8px;padding:8px 18px;font-size:15px;font-weight:600;cursor:pointer}
+
+  /* ---------- main menu (title screen) ---------- */
+  #stage{container-type:inline-size}
+  #wrap.onmain #bar{display:none}
+  .screen{position:absolute;inset:0;background:#fff;color:#111;overflow:hidden}
+  .screen[hidden]{display:none}
+  .marker{font-family:"Permanent Marker","Comic Sans MS",cursive}
+  .chunky{font-family:"Luckiest Guy",Impact,"Arial Black",sans-serif}
+  .mm-durr{position:absolute;left:3%;top:3%;font-size:9cqw;color:#2fcf2f;transform:rotate(-9deg);margin:0;line-height:1}
+  .mm-juan{position:absolute;left:24%;top:9%;font:700 7.6cqw/1 "Times New Roman",Georgia,serif;letter-spacing:.02em;margin:0}
+  .mm-logo{position:absolute;left:85%;top:1%;width:12cqw;transform:rotate(12deg);filter:drop-shadow(2px 4px 3px rgba(0,0,0,.35))}
+  .mm-tm{position:absolute;left:82%;top:5%;font:700 2cqw Arial}
+  .mm-ver{position:absolute;left:27%;top:20%;font:700 4.6cqw/1 Arial,sans-serif;margin:0}
+  .mm-ver small{display:inline-block;vertical-align:middle;margin-left:1.2cqw;font:400 1.9cqw/1.25 "Comic Sans MS",cursive;color:#777;margin-top:.6cqw}
+  .board{position:absolute;left:5%;top:30%;width:47%;height:43%;background:#151515;border:1.6cqw solid #a65a1e;
+         box-shadow:inset 0 0 0 .4cqw #6b3510, 3px 6px 0 rgba(0,0,0,.15);transform:rotate(-4deg);border-radius:.6cqw}
+  .board span{position:absolute;white-space:nowrap;line-height:1}
+  .chalk1{left:6%;top:8%;font-size:7cqw;color:#3ce26b;transform:rotate(28deg);transform-origin:left}
+  .chalk2{right:6%;top:12%;font-size:5.2cqw;color:#45d6e8;transform:rotate(-6deg)}
+  .chalk3{left:8%;bottom:10%;font-size:4.4cqw;color:#ffcf33;transform:rotate(-14deg)}
+  .chalk4{right:5%;bottom:6%;font-size:3.6cqw;color:#ff6b6b;transform:rotate(8deg)}
+  #mmSnake{position:absolute;left:0;bottom:5%;width:60%;height:auto;pointer-events:none}
+  .mm-btns{position:absolute;right:3%;top:27%;width:41%;display:flex;flex-direction:column;align-items:center;gap:1.4cqw}
+  .mm-btn{background:none;border:0;cursor:pointer;padding:0;line-height:1;color:var(--c);
+          text-shadow:1px 1px 0 var(--d),2px 2px 0 var(--d),3px 3px 0 var(--d),4px 4px 0 var(--d),5px 5px 0 var(--d),6px 7px 2px rgba(0,0,0,.35);
+          transform:rotate(var(--r));transition:transform .12s;white-space:nowrap}
+  .mm-btn:hover,.mm-btn:focus-visible{transform:rotate(var(--r)) scale(1.1);outline:none}
+  .mm-btn:focus-visible{text-decoration:underline;text-decoration-thickness:.5cqw}
+  .mm-play{--c:#3db8ff;--d:#0a5f99;--r:-5deg;font-size:12cqw}
+  .mm-modes{--c:#35d42d;--d:#137a0f;--r:4deg;font-size:7.6cqw}
+  .mm-how{--c:#ffc61a;--d:#a36b00;--r:-3deg;font-size:5.8cqw}
+  .mm-scores{--c:#c35cf0;--d:#5d1a80;--r:2deg;font-size:5.4cqw}
+  .mm-select{position:absolute;left:4%;bottom:3%;font:700 2.6cqw Arial;display:flex;align-items:center;gap:1cqw}
+  .mm-select i{font-style:normal;background:#111;color:#4caf50;border-radius:50%;width:3.6cqw;height:3.6cqw;display:grid;place-items:center;font-size:2cqw}
+  .mm-copy{position:absolute;right:3%;bottom:2%;text-align:right;font:3cqw "Comic Sans MS",cursive}
+  .mm-copy small{display:block;font-size:1.5cqw}
+  #info{display:flex;flex-direction:column;align-items:center;padding:4% 7%}
+  #info[hidden]{display:none}
+  #info h2{margin:0 0 3cqw;font-size:8cqw;color:var(--c,#3db8ff);text-shadow:1px 1px 0 #0003,2px 2px 0 #0003,3px 3px 0 #0003,4px 4px 0 #0003;transform:rotate(-3deg)}
+  #infoBody{width:100%;font-size:2.9cqw;line-height:1.45;overflow:auto}
+  #infoBody table{width:100%;border-collapse:collapse}
+  #infoBody td{padding:.9cqw 1.5cqw;border-bottom:2px dashed #ddd}
+  #infoBody td:last-child{text-align:right;font-weight:700}
+  #infoBody p{margin:.4em 0}
+  #infoBack{margin-top:auto;font-size:5cqw;--c:#ff5a5a;--d:#8c1d1d;--r:-2deg}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Permanent+Marker&display=swap" rel="stylesheet">
 </head>
 <body>
-<h1>Durr Durr Juan</h1>
-<div id="score">Score: 0</div>
-<canvas id="game" width="600" height="600"></canvas>
-<div class="hint">Arrow keys or WASD to move · Space to pause / restart</div>
+<div id="wrap">
+  <div id="bar">
+    <h1 id="title">Durr Durr Juan</h1>
+    <div id="stats"><span id="scoreTxt">🍎 0</span><span id="bestTxt">🏆 0</span></div>
+    <button id="menuBtn">Menu</button>
+  </div>
+  <div id="stage">
+    <canvas id="game"></canvas>
+
+    <!-- title screen -->
+    <div id="main" class="screen">
+      <p class="mm-durr marker">Durr Durr</p>
+      <p class="mm-juan">JUAN'S SNAKE</p>
+      <span class="mm-tm">™</span>
+      <img class="mm-logo" id="logoApple" alt="">
+      <p class="mm-ver">V3.0<small>Be sure to eat<br>your apples!</small></p>
+      <div class="board">
+        <span class="chalk1 chunky">SLITHER</span>
+        <span class="chalk2 chunky">DURR!</span>
+        <span class="chalk3 chunky">APPLES</span>
+        <span class="chalk4 chunky">+1</span>
+      </div>
+      <canvas id="mmSnake" width="640" height="300"></canvas>
+      <div class="mm-btns">
+        <button class="mm-btn chunky mm-play" id="mmPlay">PLAY</button>
+        <button class="mm-btn chunky mm-modes" id="mmModes">MODES</button>
+        <button class="mm-btn chunky mm-how" id="mmHow">HOW TO PLAY</button>
+        <button class="mm-btn chunky mm-scores" id="mmScores">HIGH SCORES</button>
+      </div>
+      <div class="mm-select"><i>⏎</i> Select</div>
+      <div class="mm-copy">©2026 Juan Games<small>©1998-2026 Durr Interactive. All apples reserved.</small></div>
+    </div>
+
+    <!-- how to play / high scores -->
+    <div id="info" class="screen" hidden>
+      <h2 class="chunky" id="infoTitle"></h2>
+      <div id="infoBody"></div>
+      <button class="mm-btn chunky" id="infoBack">BACK</button>
+    </div>
+
+    <div id="menu" class="overlay" hidden>
+      <h2>Choose a mode</h2>
+      <div id="modes"></div>
+      <button class="back" id="modesBack">← Back</button>
+      <p class="tip">Press 1–7 to pick · Arrow keys / WASD / swipe to move · Space to pause · Esc for menu</p>
+    </div>
+
+    <div id="over" class="overlay" hidden>
+      <h2 id="overTitle">Game Over</h2>
+      <div class="big" id="overScore"></div>
+      <div id="overBest"></div>
+      <div id="newbest" hidden>🎉 New best!</div>
+      <div class="btns">
+        <button class="primary" id="againBtn">Play again</button>
+        <button class="secondary" id="modesBtn">Modes</button>
+      </div>
+      <p class="tip">Space = play again · Esc = modes</p>
+    </div>
+  </div>
+</div>
 
 <script>
-const canvas = document.getElementById('game');
-const ctx = canvas.getContext('2d');
-const scoreEl = document.getElementById('score');
+// ================== setup ==================
+const COLS = 17, ROWS = 15, CELL = 36;
+const cv = document.getElementById('game');
+const ctx = cv.getContext('2d');
+cv.width = COLS * CELL;
+cv.height = ROWS * CELL;
 
-const GRID = 30;                       // size of one cell in pixels
-const TILES = canvas.width / GRID;     // 20 x 20 board
-const SPEED = 100;                     // ms per tick
-
-const HEAD_SIZE = GRID * 1.5;          // head drawn a bit bigger than a cell
-const BODY_SIZE = GRID * 1.1;
-const APPLE_SIZE = GRID * 1.1;
+const $ = id => document.getElementById(id);
 
 // Put your picture at assets/head.png
 const headImg = new Image();
 let headReady = false;
-headImg.onload = () => { headReady = true; };
-headImg.onerror = () => { headReady = false; };
+headImg.onload = () => headReady = true;
+headImg.onerror = () => headReady = false;
 headImg.src = 'assets/head.png';
 
-let snake, dir, queue, food, score, over, paused, timer;
+// ---------- realistic apple ----------
+// Painted once into an offscreen canvas. If you drop a real photo at
+// assets/apple.png (transparent background works best) it's used instead.
+function makeAppleSprite(S){
+  const c = document.createElement('canvas'); c.width = c.height = S;
+  const g = c.getContext('2d');
+  const R = S * 0.36, cx = S * 0.5, cy = S * 0.56;
+  const P = (x, y) => [cx + x*R, cy + y*R];
+  const applePath = () => {
+    g.beginPath();
+    g.moveTo(...P(0,-0.62));
+    g.bezierCurveTo(...P(0.38,-0.98), ...P(1.02,-0.86), ...P(0.99,-0.12));
+    g.bezierCurveTo(...P(0.96,0.56), ...P(0.6,1.0), ...P(0.26,0.97));
+    g.bezierCurveTo(...P(0.13,0.95), ...P(0.06,0.88), ...P(0,0.9));
+    g.bezierCurveTo(...P(-0.06,0.88), ...P(-0.13,0.95), ...P(-0.26,0.97));
+    g.bezierCurveTo(...P(-0.6,1.0), ...P(-0.96,0.56), ...P(-0.99,-0.12));
+    g.bezierCurveTo(...P(-1.02,-0.86), ...P(-0.38,-0.98), ...P(0,-0.62));
+    g.closePath();
+  };
 
-function reset() {
-  snake = [{x:10,y:10},{x:9,y:10},{x:8,y:10}];
-  dir = {x:1,y:0};
-  queue = [];
-  score = 0;
-  over = false;
-  paused = false;
-  scoreEl.textContent = 'Score: 0';
-  food = randomFood();
-  clearInterval(timer);
-  timer = setInterval(tick, SPEED);
-  draw();
-}
+  // soft contact shadow
+  const sh = g.createRadialGradient(cx, cy + R*0.98, 0, cx, cy + R*0.98, R*0.95);
+  sh.addColorStop(0, 'rgba(0,0,0,.35)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = sh; g.beginPath(); g.ellipse(cx, cy + R*0.98, R*0.95, R*0.22, 0, 0, Math.PI*2); g.fill();
 
-function tick() {
-  if (over || paused) return;
+  // base colour: deep red with a lit upper-left
+  applePath();
+  const base = g.createRadialGradient(cx - R*0.35, cy - R*0.35, R*0.05, cx, cy, R*1.15);
+  base.addColorStop(0, '#ff5a4a'); base.addColorStop(0.35, '#e0201f');
+  base.addColorStop(0.75, '#a5080f'); base.addColorStop(1, '#5c0208');
+  g.fillStyle = base; g.fill();
 
-  // apply one queued turn per tick so fast key presses can't reverse the snake
-  if (queue.length) dir = queue.shift();
-
-  const head = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
-  const eating = head.x === food.x && head.y === food.y;
-
-  // the tail moves out of the way this tick unless we're growing
-  const body = eating ? snake : snake.slice(0, -1);
-  const hitWall = head.x < 0 || head.x >= TILES || head.y < 0 || head.y >= TILES;
-  const hitSelf = body.some(p => p.x === head.x && p.y === head.y);
-
-  if (hitWall || hitSelf) {
-    over = true;
-    draw();
-    return;
+  g.save(); applePath(); g.clip();
+  // yellow-green blush near the bottom-right, like real apples have
+  const blush = g.createRadialGradient(cx + R*0.55, cy + R*0.5, 0, cx + R*0.55, cy + R*0.5, R*0.7);
+  blush.addColorStop(0, 'rgba(255,190,60,.45)'); blush.addColorStop(1, 'rgba(255,190,60,0)');
+  g.fillStyle = blush; g.fillRect(0, 0, S, S);
+  // vertical streaks
+  for (let i = 0; i < 26; i++){
+    const a = (i / 26) * Math.PI * 2;
+    g.strokeStyle = i % 3 ? 'rgba(120,0,10,.18)' : 'rgba(255,170,90,.14)';
+    g.lineWidth = S * (0.006 + Math.random()*0.01);
+    g.beginPath();
+    g.moveTo(cx + Math.cos(a)*R*0.15, cy - R*0.55);
+    g.quadraticCurveTo(cx + Math.cos(a)*R*1.25, cy, cx + Math.cos(a)*R*0.35, cy + R*0.95);
+    g.stroke();
   }
-
-  snake.unshift(head);
-  if (eating) {
-    score++;
-    scoreEl.textContent = 'Score: ' + score;
-    food = randomFood();
-  } else {
-    snake.pop();
+  // lenticels (tiny freckles)
+  for (let i = 0; i < 70; i++){
+    const a = Math.random()*Math.PI*2, r = Math.sqrt(Math.random())*R*0.95;
+    g.fillStyle = `rgba(255,225,160,${0.15 + Math.random()*0.3})`;
+    g.beginPath(); g.ellipse(cx + Math.cos(a)*r, cy + Math.sin(a)*r*0.95, S*0.004, S*0.003, a, 0, Math.PI*2); g.fill();
   }
-  draw();
-}
+  // darker top dimple where the stem sits
+  const dimple = g.createRadialGradient(cx, cy - R*0.6, 0, cx, cy - R*0.6, R*0.42);
+  dimple.addColorStop(0, 'rgba(50,0,0,.7)'); dimple.addColorStop(0.5, 'rgba(120,10,0,.25)'); dimple.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = dimple; g.fillRect(0, 0, S, S);
+  // edge shading and a bounce light on the lower right
+  const edge = g.createRadialGradient(cx, cy, R*0.7, cx, cy, R*1.08);
+  edge.addColorStop(0, 'rgba(0,0,0,0)'); edge.addColorStop(1, 'rgba(30,0,0,.55)');
+  g.fillStyle = edge; g.fillRect(0, 0, S, S);
+  const rim = g.createRadialGradient(cx + R*0.85, cy + R*0.55, 0, cx + R*0.85, cy + R*0.55, R*0.45);
+  rim.addColorStop(0, 'rgba(255,140,120,.35)'); rim.addColorStop(1, 'rgba(255,140,120,0)');
+  g.fillStyle = rim; g.fillRect(0, 0, S, S);
+  // glossy highlights
+  const hi = g.createRadialGradient(cx - R*0.42, cy - R*0.3, 0, cx - R*0.42, cy - R*0.3, R*0.42);
+  hi.addColorStop(0, 'rgba(255,255,255,.75)'); hi.addColorStop(0.4, 'rgba(255,255,255,.25)'); hi.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = hi; g.beginPath(); g.ellipse(cx - R*0.42, cy - R*0.3, R*0.3, R*0.4, -0.5, 0, Math.PI*2); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.9)';
+  g.beginPath(); g.ellipse(cx - R*0.5, cy - R*0.38, R*0.07, R*0.12, -0.5, 0, Math.PI*2); g.fill();
+  g.restore();
 
-function randomFood() {
-  if (snake.length >= TILES * TILES) return {x:-1, y:-1}; // board full
-  let f;
-  do {
-    f = {x: Math.floor(Math.random()*TILES), y: Math.floor(Math.random()*TILES)};
-  } while (snake.some(p => p.x === f.x && p.y === f.y));
-  return f;
-}
+  // stem
+  const st = g.createLinearGradient(cx - S*0.02, 0, cx + S*0.03, 0);
+  st.addColorStop(0, '#3b2412'); st.addColorStop(0.5, '#7a5230'); st.addColorStop(1, '#2a180a');
+  g.fillStyle = st;
+  g.beginPath();
+  g.moveTo(cx - S*0.012, cy - R*0.55);
+  g.quadraticCurveTo(cx - S*0.01, cy - R*0.95, cx + S*0.035, cy - R*1.22);
+  g.lineTo(cx + S*0.05, cy - R*1.17);
+  g.quadraticCurveTo(cx + S*0.012, cy - R*0.92, cx + S*0.014, cy - R*0.55);
+  g.closePath(); g.fill();
 
-// ---------- drawing ----------
-function draw() {
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  drawGrid();
-  drawFood();
-  drawSnake();
-  if (over) overlay('Game Over! Score: ' + score, 'Press Space or click to play again');
-  else if (paused) overlay('Paused', 'Press Space to continue');
-}
-
-function drawGrid() {
-  ctx.strokeStyle = '#eeeeee';
-  ctx.lineWidth = 1;
-  for (let i = 0; i <= TILES; i++) {
-    ctx.beginPath(); ctx.moveTo(i*GRID, 0); ctx.lineTo(i*GRID, canvas.height); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0, i*GRID); ctx.lineTo(canvas.width, i*GRID); ctx.stroke();
+  // leaf with veins
+  g.save();
+  g.translate(cx + S*0.045, cy - R*1.02); g.rotate(-0.45);
+  const L = R * 0.62;
+  const lf = g.createLinearGradient(0, -L*0.3, 0, L*0.3);
+  lf.addColorStop(0, '#7fcf4a'); lf.addColorStop(0.5, '#3f9a2a'); lf.addColorStop(1, '#1f5e17');
+  g.fillStyle = lf;
+  g.beginPath(); g.moveTo(0, 0);
+  g.bezierCurveTo(L*0.3, -L*0.42, L*0.8, -L*0.36, L, 0);
+  g.bezierCurveTo(L*0.8, L*0.3, L*0.3, L*0.34, 0, 0); g.fill();
+  g.strokeStyle = 'rgba(220,255,180,.6)'; g.lineWidth = S*0.006;
+  g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(L*0.5, -L*0.04, L*0.97, 0); g.stroke();
+  g.lineWidth = S*0.003;
+  for (let i = 1; i < 5; i++){
+    const x = L * i / 5.2;
+    g.beginPath(); g.moveTo(x, -L*0.02); g.lineTo(x + L*0.12, -L*0.2); g.stroke();
+    g.beginPath(); g.moveTo(x, 0); g.lineTo(x + L*0.12, L*0.16); g.stroke();
   }
+  g.restore();
+  return c;
 }
+let appleSprite = makeAppleSprite(192);
+const applePhoto = new Image();
+applePhoto.onload = () => { appleSprite = applePhoto; document.getElementById('logoApple').src = applePhoto.src; };
+applePhoto.src = 'assets/apple.png';
+document.getElementById('logoApple').src = appleSprite.toDataURL();
 
-function drawFood() {
-  ctx.font = APPLE_SIZE + 'px serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('🍎', food.x*GRID + GRID/2, food.y*GRID + GRID/2 + 2);
-}
+// floating "durr" text when you eat an apple
+let popups = [];
+const DURR_COLORS = ['#3db8ff', '#35d42d', '#ffc61a', '#c35cf0', '#ff5a5a'];
 
-function roundRect(x, y, w, h, r) {
-  ctx.beginPath();
-  if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
-  else ctx.rect(x, y, w, h);
-  ctx.fill();
-}
+const MODES = {
+  easy:    {name:'Easy',     icon:'🐢', desc:'Slow snake. Walls wrap around.', speed:165, wrap:true},
+  normal:  {name:'Normal',   icon:'🍎', desc:'Classic snake. Don\'t hit the walls.', speed:125},
+  hard:    {name:'Hard',     icon:'🔥', desc:'Fast, keeps speeding up, rocks drop with every apple.', speed:95, accel:true, rocks:true},
+  endless: {name:'Endless',  icon:'♾️', desc:'You can\'t die. Biting yourself chops off your tail.', speed:120, wrap:true, noDeath:true},
+  feast:   {name:'Feast',    icon:'🍽️', desc:'Five apples on the board at once.', speed:120, apples:5},
+  portal:  {name:'Portal',   icon:'🌀', desc:'Go in one portal, come out its twin.', speed:125, portals:true},
+  tomb:    {name:'Tomb Run', icon:'🗿', desc:'Slide until you hit a wall. Grab coins, dodge spikes, reach the exit before the lava rises.', speed:30, tomb:true, wide:true},
+};
+const MODE_KEYS = Object.keys(MODES);
 
-function drawSnake() {
-  // body first (tail → neck) so the head sits on top
-  ctx.fillStyle = '#ffb07c';
-  for (let i = snake.length - 1; i > 0; i--) {
-    const p = snake[i];
-    const off = (GRID - BODY_SIZE) / 2;
-    roundRect(p.x*GRID + off, p.y*GRID + off, BODY_SIZE, BODY_SIZE, GRID*0.3);
-  }
-
-  const h = snake[0];
-  const cx = h.x*GRID + GRID/2, cy = h.y*GRID + GRID/2;
-
-  if (headReady) {
-    ctx.drawImage(headImg, cx - HEAD_SIZE/2, cy - HEAD_SIZE/2, HEAD_SIZE, HEAD_SIZE);
-  } else {
-    // fallback head if assets/head.png is missing
-    ctx.fillStyle = '#e8743b';
-    roundRect(cx - GRID*0.6, cy - GRID*0.6, GRID*1.2, GRID*1.2, GRID*0.35);
-    ctx.fillStyle = '#fff';
-    const ex = dir.y ? 0.22 : 0, ey = dir.x ? 0.22 : 0;
-    for (const s of [-1, 1]) {
-      ctx.beginPath();
-      ctx.arc(cx + dir.x*GRID*0.2 + s*ex*GRID, cy + dir.y*GRID*0.2 + s*ey*GRID, GRID*0.14, 0, Math.PI*2);
-      ctx.fill();
-    }
-  }
-}
-
-function overlay(title, sub) {
-  ctx.fillStyle = 'rgba(255,255,255,0.8)';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#202124';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.font = 'bold 36px Arial';
-  ctx.fillText(title, canvas.width/2, canvas.height/2 - 20);
-  ctx.font = '18px Arial';
-  ctx.fillText(sub, canvas.width/2, canvas.height/2 + 22);
-}
-
-// ---------- input ----------
-const KEYS = {
-  ArrowUp:{x:0,y:-1}, w:{x:0,y:-1}, W:{x:0,y:-1},
-  ArrowDown:{x:0,y:1}, s:{x:0,y:1}, S:{x:0,y:1},
-  ArrowLeft:{x:-1,y:0}, a:{x:-1,y:0}, A:{x:-1,y:0},
-  ArrowRight:{x:1,y:0}, d:{x:1,y:0}, D:{x:1,y:0},
+const store = {
+  get(k){ try { return +localStorage.getItem('juanSnake_' + k) || 0 } catch(e){ return 0 } },
+  set(k,v){ try { localStorage.setItem('juanSnake_' + k, v) } catch(e){} }
 };
 
-document.addEventListener('keydown', e => {
-  if (e.key === ' ') {
-    e.preventDefault();
-    if (over) reset();
-    else { paused = !paused; draw(); }
+// ================== state ==================
+let state = 'menu', mode = 'normal', M = MODES.normal;
+let snake = [], prev = [], dir = {x:1,y:0}, lastDir = {x:1,y:0}, queue = [];
+let apples = [], rocks = [], portals = [];
+let score = 0, best = 0, speed = 120, started = false, paused = false, acc = 0;
+// tomb run
+let walls = [], spikes = new Set(), coins = new Set(), exitCell = null, level = 1, moving = false;
+let lavaY = 99, bannerUntil = 0, bannerText = '';
+const TRAIL = 6;
+
+const key = (x,y) => x + ',' + y;
+const same = (a,b) => a.x === b.x && a.y === b.y;
+const rand = n => Math.floor(Math.random() * n);
+
+// ================== game start ==================
+function start(k){
+  mode = k; M = MODES[k];
+  state = 'play'; paused = false; started = false; acc = 0;
+  score = 0; best = store.get(k); speed = M.speed; queue = [];
+  $('menu').hidden = true; $('over').hidden = true; $('main').hidden = true; $('info').hidden = true;
+  $('wrap').classList.remove('onmain');
+  screen = null; popups = [];
+
+  if (M.tomb){
+    level = 1;
+    newLevel();
+  } else {
+    const cy = Math.floor(ROWS / 2);
+    snake = [{x:4,y:cy},{x:3,y:cy},{x:2,y:cy}];
+    dir = lastDir = {x:1,y:0};
+    apples = []; rocks = []; portals = [];
+    if (M.portals) makePortals();
+    for (let i = 0; i < (M.apples || 1); i++){ const f = freeCell(); if (f) apples.push(f); }
+  }
+  prev = snake.map(p => ({...p}));
+  updateHud();
+}
+
+function freeCell(avoidHead){
+  const taken = new Set([...snake, ...apples, ...rocks, ...portals].map(p => key(p.x,p.y)));
+  const h = snake[0], list = [];
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++){
+    if (taken.has(key(x,y))) continue;
+    if (avoidHead && h && Math.abs(x-h.x) + Math.abs(y-h.y) < 4) continue;
+    if (avoidHead && h && y === h.y && Math.sign(x-h.x) === dir.x && dir.x) continue; // not straight ahead
+    if (avoidHead && h && x === h.x && Math.sign(y-h.y) === dir.y && dir.y) continue;
+    list.push({x,y});
+  }
+  return list.length ? list[rand(list.length)] : null;
+}
+
+function makePortals(){
+  const colors = ['#ff9800', '#b04cff'];
+  for (let c = 0; c < 2; c++){
+    const a = freeCell(true); portals.push(a);
+    const b = freeCell(true); portals.push(b);
+    a.color = b.color = colors[c];
+    a.to = portals.length - 1; b.to = portals.length - 2;
+  }
+}
+
+// ================== classic step ==================
+function stepClassic(){
+  if (queue.length) dir = queue.shift();
+  lastDir = dir;
+  const old = snake.map(p => ({...p}));
+  let h = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
+
+  if (M.wrap){ h.x = (h.x + COLS) % COLS; h.y = (h.y + ROWS) % ROWS; }
+  else if (h.x < 0 || h.x >= COLS || h.y < 0 || h.y >= ROWS) return die();
+
+  if (M.portals){
+    const p = portals.find(p => same(p,h));
+    if (p){ const o = portals[p.to]; h = {x:o.x, y:o.y}; }
+  }
+
+  const ai = apples.findIndex(a => same(a,h));
+  const eating = ai >= 0;
+  const body = eating ? snake : snake.slice(0, -1);
+  const bite = body.findIndex(p => same(p,h));
+
+  if (rocks.some(r => same(r,h))) return die();
+  if (bite >= 0 && !M.noDeath) return die();
+
+  snake.unshift(h);
+  if (!eating) snake.pop();
+  if (bite >= 0) snake = snake.slice(0, bite + 1);   // endless: chop the tail off
+
+  if (eating){
+    score++;
+    popups.push({x: h.x*CELL + CELL/2, y: h.y*CELL, t: performance.now(),
+                 rot: (Math.random() - 0.5) * 0.5, color: DURR_COLORS[rand(DURR_COLORS.length)]});
+    apples.splice(ai, 1);
+    const f = freeCell(); if (f) apples.push(f);
+    if (M.rocks){ const r = freeCell(true); if (r) rocks.push(r); }
+    if (M.accel) speed = Math.max(55, speed - 2.5);
+    if (!apples.length) return win();
+    updateHud();
+  }
+  prev = snake.map((p,i) => i < old.length ? old[i] : {...p});
+}
+
+// ================== tomb run ==================
+const isWall = (x,y) => x < 0 || y < 0 || x >= COLS || y >= ROWS || walls[y][x];
+
+function newLevel(){
+  for (let tries = 0; tries < 500; tries++) if (genTomb()) break;
+  dir = null; moving = false; queue = []; started = false; acc = 0;
+  lastDir = {x:0,y:-1};
+  lavaY = ROWS + 2;
+  bannerText = 'Level ' + level; bannerUntil = performance.now() + 1400;
+}
+
+function genTomb(){
+  walls = Array.from({length:ROWS}, () => Array(COLS).fill(true));
+  // carve a maze on odd cells
+  const sx = 1 + 2*rand((COLS-1)/2), sy = 1 + 2*rand((ROWS-1)/2);
+  const stack = [[sx,sy]]; walls[sy][sx] = false;
+  while (stack.length){
+    const [x,y] = stack[stack.length-1];
+    const opts = [[2,0],[-2,0],[0,2],[0,-2]].filter(([dx,dy]) => {
+      const nx = x+dx, ny = y+dy;
+      return nx > 0 && ny > 0 && nx < COLS-1 && ny < ROWS-1 && walls[ny][nx];
+    });
+    if (!opts.length){ stack.pop(); continue; }
+    const [dx,dy] = opts[rand(opts.length)];
+    walls[y+dy/2][x+dx/2] = false; walls[y+dy][x+dx] = false;
+    stack.push([x+dx, y+dy]);
+  }
+  // knock out some walls so there are long slides and loops
+  for (let y = 1; y < ROWS-1; y++) for (let x = 1; x < COLS-1; x++){
+    if (!walls[y][x]) continue;
+    const h = !walls[y][x-1] && !walls[y][x+1], v = !walls[y-1][x] && !walls[y+1][x];
+    if ((h || v) && Math.random() < 0.18) walls[y][x] = false;
+  }
+
+  const floors = [];
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (!walls[y][x]) floors.push({x,y});
+
+  // start near the bottom (lava comes from below)
+  const low = floors.filter(f => f.y >= ROWS - 3);
+  const startPos = low[rand(low.length)];
+
+  // spikes
+  spikes = new Set();
+  const nSpikes = Math.min(3 + level * 2, 22);
+  for (let i = 0; i < nSpikes * 3 && spikes.size < nSpikes; i++){
+    const f = floors[rand(floors.length)];
+    if (Math.abs(f.x-startPos.x) + Math.abs(f.y-startPos.y) < 3) continue;
+    spikes.add(key(f.x,f.y));
+  }
+
+  // explore every safe slide from the start
+  const depth = new Map([[key(startPos.x,startPos.y), 0]]);
+  const traversed = new Set();
+  const q = [startPos];
+  while (q.length){
+    const cur = q.shift(), d0 = depth.get(key(cur.x,cur.y));
+    for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      let x = cur.x, y = cur.y; const path = []; let dead = false;
+      while (!isWall(x+dx, y+dy)){
+        x += dx; y += dy; path.push(key(x,y));
+        if (spikes.has(key(x,y))){ dead = true; break; }
+      }
+      if (dead || !path.length) continue;
+      path.forEach(k => traversed.add(k));
+      const k = key(x,y);
+      if (!depth.has(k)){ depth.set(k, d0+1); q.push({x,y}); }
+    }
+  }
+  if (depth.size < 8) return false;
+
+  // exit: far away (in moves) and high up (away from the lava)
+  let bestScore = -1; exitCell = null;
+  for (const [k,d] of depth){
+    if (d < 3 + Math.min(level,5)) continue;
+    const [x,y] = k.split(',').map(Number);
+    const s = d * 2 + (ROWS - y) * 1.5 + Math.random();
+    if (s > bestScore){ bestScore = s; exitCell = {x,y}; }
+  }
+  if (!exitCell) return false;
+
+  coins = new Set(traversed);
+  coins.delete(key(startPos.x,startPos.y));
+  coins.delete(key(exitCell.x,exitCell.y));
+  snake = [{...startPos}]; prev = [{...startPos}];
+  return true;
+}
+
+function stepTomb(){
+  const old = snake.map(p => ({...p}));
+  if (!moving && queue.length){
+    const d = queue.shift();
+    if (!isWall(snake[0].x + d.x, snake[0].y + d.y)){ dir = d; lastDir = d; moving = true; }
+  }
+  if (moving){
+    const h = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
+    if (isWall(h.x, h.y)){
+      moving = false;
+    } else {
+      snake.unshift(h);
+      if (snake.length > TRAIL) snake.pop();
+      const k = key(h.x,h.y);
+      if (coins.has(k)){ coins.delete(k); score++; updateHud(); }
+      if (spikes.has(k)){ prev = snake.map((p,i) => old[i] || {...p}); return die('Spiked!'); }
+      if (same(h, exitCell)){ prev = snake.map(p => ({...p})); return levelUp(); }
+    }
+  } else if (snake.length > 1){
+    snake.pop();   // trail pulls back into the head
+  }
+  prev = snake.map((p,i) => i < old.length ? old[i] : {...p});
+}
+
+function levelUp(){
+  score += 10 * level; level++;
+  updateHud();
+  const keepScore = score;
+  newLevel();
+  score = keepScore;
+}
+
+function updateLava(dt){
+  const rate = Math.min(0.6, 0.2 + 0.04 * level);   // rows per second
+  lavaY -= rate * dt / 1000;
+  if (snake[0].y + 0.8 > lavaY) die('The lava got you!');
+}
+
+// ================== end states ==================
+function die(msg){
+  state = 'over';
+  showOver(msg || 'Game Over');
+}
+function win(){
+  state = 'over';
+  showOver('You filled the board! 🏆');
+}
+function showOver(title){
+  const isNew = score > store.get(mode);
+  if (isNew) store.set(mode, score);
+  best = store.get(mode);
+  $('overTitle').textContent = title;
+  $('overScore').textContent = (M.tomb ? 'Level ' + level + ' · ' : '') + 'Score: ' + score;
+  $('overBest').textContent = 'Best (' + M.name + '): ' + best;
+  $('newbest').hidden = !isNew || score === 0;
+  $('over').hidden = false;
+  updateHud();
+}
+
+let screen = 'main';
+function showScreen(name){
+  state = 'menu'; screen = name; paused = false; popups = [];
+  $('over').hidden = true;
+  $('main').hidden = name !== 'main';
+  $('info').hidden = name !== 'info';
+  $('menu').hidden = name !== 'modes';
+  $('wrap').classList.toggle('onmain', name === 'main' || name === 'info');
+}
+
+function showMain(){
+  showScreen('main');
+  setTimeout(() => $('mmPlay').focus({preventScroll:true}), 0);
+}
+
+function showInfo(kind){
+  showScreen('info');
+  const title = $('infoTitle'), body = $('infoBody');
+  if (kind === 'scores'){
+    title.textContent = 'HIGH SCORES'; title.style.setProperty('--c', '#c35cf0');
+    body.innerHTML = '<table>' + MODE_KEYS.map(k =>
+      `<tr><td>${MODES[k].icon} ${MODES[k].name}</td><td>🏆 ${store.get(k)}</td></tr>`).join('') + '</table>';
+  } else {
+    title.textContent = 'HOW TO PLAY'; title.style.setProperty('--c', '#ffc61a');
+    body.innerHTML = `
+      <p><b>Move:</b> arrow keys, WASD, or swipe on a phone.</p>
+      <p><b>Pause:</b> Space &nbsp;·&nbsp; <b>Menu:</b> Esc</p>
+      <p>Eat apples to grow. Every apple gets you a <b>durr</b>. Don't crash into the walls or yourself.</p>
+      <p>${MODE_KEYS.map(k => `${MODES[k].icon} <b>${MODES[k].name}</b>: ${MODES[k].desc}`).join('<br>')}</p>`;
+  }
+  setTimeout(() => $('infoBack').focus({preventScroll:true}), 0);
+}
+
+function showMenu(){
+  showScreen('modes');
+  const box = $('modes'); box.innerHTML = '';
+  MODE_KEYS.forEach((k,i) => {
+    const m = MODES[k];
+    const b = document.createElement('button');
+    b.className = 'mode' + (m.wide ? ' wide' : '');
+    b.innerHTML = `<span class="ic">${m.icon}</span><span><b>${i+1}. ${m.name}</b><small>${m.desc}</small>
+                   <small class="best">🏆 ${store.get(k)}</small></span>`;
+    b.onclick = () => start(k);
+    box.appendChild(b);
+  });
+  $('title').textContent = 'Durr Durr Juan';
+  $('scoreTxt').textContent = ''; $('bestTxt').textContent = '';
+}
+
+function updateHud(){
+  if (state === 'play' && M.noDeath && score > store.get(mode)) store.set(mode, score);
+  best = Math.max(best, store.get(mode));
+  $('title').textContent = M.icon + ' ' + M.name;
+  $('scoreTxt').textContent = (M.tomb ? 'Lv ' + level + '  🪙 ' : '🍎 ') + score;
+  $('bestTxt').textContent = '🏆 ' + Math.max(best, score);
+}
+
+// ================== drawing ==================
+function draw(t, now){
+  if (state !== 'menu' && M.tomb) drawTomb(t, now);
+  else {
+    drawChecker();
+    if (state !== 'menu'){
+      portals.forEach(p => drawPortal(p, now));
+      rocks.forEach(drawRock);
+      apples.forEach(a => drawApple(a, now));
+      drawSnake(t);
+      drawPopups(now);
+    }
+  }
+  if (state === 'play'){
+    if (paused) banner('Paused', 'Press Space to continue');
+    else if (!started) hint(M.tomb ? 'Press an arrow key to slide' : 'Press an arrow key to start');
+    if (now < bannerUntil) bigText(bannerText);
+  }
+}
+
+function drawChecker(){
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++){
+    ctx.fillStyle = (x + y) % 2 ? '#a2d149' : '#aad751';
+    ctx.fillRect(x*CELL, y*CELL, CELL, CELL);
+  }
+}
+
+function circle(x, y, r){ ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill(); }
+
+function drawApple(a, now){
+  const s = CELL * 1.25 * (1 + 0.05 * Math.sin(now / 180 + a.x));
+  const cx = a.x*CELL + CELL/2, cy = a.y*CELL + CELL/2;
+  ctx.drawImage(appleSprite, cx - s/2, cy - s/2, s, s);
+}
+
+function drawPopups(now){
+  const LIFE = 900;
+  popups = popups.filter(p => now - p.t < LIFE);
+  for (const p of popups){
+    const k = (now - p.t) / LIFE;
+    const scale = k < 0.15 ? 0.4 + (k / 0.15) * 0.9 : 1.3 - (k - 0.15) * 0.35;
+    ctx.save();
+    ctx.globalAlpha = k < 0.6 ? 1 : 1 - (k - 0.6) / 0.4;
+    ctx.translate(p.x, p.y - k * 55);
+    ctx.rotate(p.rot);
+    ctx.scale(scale, scale);
+    ctx.font = '30px "Luckiest Guy", Impact, "Arial Black", sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round'; ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(0,0,0,.75)';
+    ctx.strokeText('durr', 3, 3);
+    ctx.strokeText('durr', 0, 0);
+    ctx.fillStyle = p.color; ctx.fillText('durr', 0, 0);
+    ctx.restore();
+  }
+}
+
+// wiggling snake on the title screen
+const mmCv = document.getElementById('mmSnake'), mm = mmCv.getContext('2d');
+function drawMenuSnake(now){
+  mm.clearRect(0, 0, mmCv.width, mmCv.height);
+  const pts = [];
+  for (let i = 0; i <= 40; i++){
+    const x = 40 + i * 11;
+    pts.push({x, y: 190 + Math.sin(i / 5 - now / 260) * 34 * (0.4 + i / 60)});
+  }
+  mm.lineCap = mm.lineJoin = 'round';
+  for (let i = 0; i < pts.length - 1; i++){
+    mm.strokeStyle = `hsl(223, 88%, ${72 - 14 * i / pts.length}%)`;
+    mm.lineWidth = 46 + i * 0.5;
+    mm.beginPath(); mm.moveTo(pts[i].x, pts[i].y); mm.lineTo(pts[i+1].x, pts[i+1].y); mm.stroke();
+  }
+  const h = pts[pts.length - 1];
+  if (headReady){
+    mm.drawImage(headImg, h.x - 75, h.y - 85, 150, 150);
+  } else {
+    mm.fillStyle = '#4e7cf6'; mm.beginPath(); mm.arc(h.x, h.y, 50, 0, Math.PI*2); mm.fill();
+    for (const s of [-1, 1]){
+      mm.fillStyle = '#fff'; mm.beginPath(); mm.arc(h.x + 16, h.y + s*20, 15, 0, Math.PI*2); mm.fill();
+      mm.fillStyle = '#111'; mm.beginPath(); mm.arc(h.x + 21, h.y + s*20, 7, 0, Math.PI*2); mm.fill();
+    }
+    mm.strokeStyle = '#d6203a'; mm.lineWidth = 6;
+    const f = Math.sin(now / 120) > 0 ? 18 : 0;   // flicking tongue
+    mm.beginPath(); mm.moveTo(h.x + 48, h.y); mm.lineTo(h.x + 66 + f, h.y); mm.stroke();
+  }
+}
+
+function drawRock(r){
+  const x = r.x*CELL, y = r.y*CELL, p = 4;
+  ctx.fillStyle = '#5d5d5d';
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x+p, y+p, CELL-2*p, CELL-2*p, 8) : ctx.rect(x+p, y+p, CELL-2*p, CELL-2*p); ctx.fill();
+  ctx.fillStyle = '#7d7d7d';
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x+p+3, y+p+3, CELL-2*p-10, CELL-2*p-12, 6) : ctx.rect(x+p+3, y+p+3, CELL-2*p-10, CELL-2*p-12); ctx.fill();
+}
+
+function drawPortal(p, now){
+  const cx = p.x*CELL + CELL/2, cy = p.y*CELL + CELL/2;
+  ctx.fillStyle = p.color; circle(cx, cy, CELL*0.44);
+  ctx.fillStyle = '#1a1030'; circle(cx, cy, CELL*0.3);
+  ctx.strokeStyle = p.color; ctx.lineWidth = 3;
+  const a = now / 300;
+  ctx.beginPath(); ctx.arc(cx, cy, CELL*0.18, a, a + Math.PI*1.3); ctx.stroke();
+}
+
+function lerpPoints(t){
+  return snake.map((p,i) => {
+    const q = prev[i] || p;
+    if (Math.abs(p.x-q.x) + Math.abs(p.y-q.y) > 1) return {x:p.x, y:p.y};  // wrapped / teleported
+    return {x: q.x + (p.x-q.x)*t, y: q.y + (p.y-q.y)*t};
+  });
+}
+
+function drawSnake(t){
+  const pts = lerpPoints(t), n = pts.length;
+  const W = CELL * 0.74;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let i = n - 1; i >= 0; i--){
+    const a = pts[i], b = pts[i-1];
+    const light = 58 + 14 * (i / Math.max(1, n-1));
+    ctx.strokeStyle = ctx.fillStyle = `hsl(223, 88%, ${light}%)`;
+    const ax = a.x*CELL + CELL/2, ay = a.y*CELL + CELL/2;
+    if (b && Math.abs(a.x-b.x) + Math.abs(a.y-b.y) < 1.5){
+      ctx.lineWidth = W;
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(b.x*CELL + CELL/2, b.y*CELL + CELL/2); ctx.stroke();
+    } else circle(ax, ay, W/2);
+  }
+  drawHead(pts[0]);
+}
+
+function drawHead(p){
+  const cx = p.x*CELL + CELL/2, cy = p.y*CELL + CELL/2;
+  if (headReady){
+    const s = CELL * 1.35;
+    ctx.drawImage(headImg, cx - s/2, cy - s/2, s, s);
     return;
   }
-  const next = KEYS[e.key];
-  if (!next) return;
-  e.preventDefault(); // stop arrow keys from scrolling the page
-  if (over || paused) return;
+  const d = lastDir || {x:1,y:0};
+  ctx.fillStyle = '#4e7cf6'; circle(cx, cy, CELL*0.44);
+  const px = -d.y, py = d.x;   // perpendicular
+  for (const s of [-1, 1]){
+    const ex = cx + d.x*CELL*0.14 + px*s*CELL*0.2, ey = cy + d.y*CELL*0.14 + py*s*CELL*0.2;
+    ctx.fillStyle = '#fff'; circle(ex, ey, CELL*0.13);
+    ctx.fillStyle = '#1b1b1b'; circle(ex + d.x*3, ey + d.y*3, CELL*0.06);
+  }
+}
 
-  // compare against the last queued direction, not just the current one
-  const last = queue.length ? queue[queue.length - 1] : dir;
-  const reversing = next.x === -last.x && next.y === -last.y;
-  const same = next.x === last.x && next.y === last.y;
-  if (!reversing && !same && queue.length < 3) queue.push(next);
+function drawTomb(t, now){
+  ctx.fillStyle = '#100c1c'; ctx.fillRect(0, 0, cv.width, cv.height);
+  // walls with glowing yellow edges
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++){
+    if (!walls[y][x]) continue;
+    const X = x*CELL, Y = y*CELL;
+    ctx.fillStyle = '#2b2150'; ctx.fillRect(X, Y, CELL, CELL);
+    ctx.fillStyle = '#ffd60a';
+    if (y > 0 && !walls[y-1][x])          ctx.fillRect(X, Y, CELL, 4);
+    if (y < ROWS-1 && !walls[y+1][x])     ctx.fillRect(X, Y+CELL-4, CELL, 4);
+    if (x > 0 && !walls[y][x-1])          ctx.fillRect(X, Y, 4, CELL);
+    if (x < COLS-1 && !walls[y][x+1])     ctx.fillRect(X+CELL-4, Y, 4, CELL);
+  }
+  // coins
+  ctx.fillStyle = '#ffd60a';
+  coins.forEach(k => { const [x,y] = k.split(',').map(Number); circle(x*CELL + CELL/2, y*CELL + CELL/2, 4); });
+  // spikes
+  spikes.forEach(k => {
+    const [x,y] = k.split(',').map(Number), X = x*CELL, Y = y*CELL;
+    ctx.fillStyle = '#ff3b5c';
+    for (let i = 0; i < 3; i++){
+      const bx = X + 4 + i*(CELL-8)/3, w = (CELL-8)/3;
+      ctx.beginPath(); ctx.moveTo(bx, Y+CELL-5); ctx.lineTo(bx + w/2, Y+7); ctx.lineTo(bx + w, Y+CELL-5); ctx.fill();
+    }
+  });
+  // exit
+  if (exitCell){
+    const g = 0.6 + 0.4 * Math.sin(now / 200);
+    const X = exitCell.x*CELL, Y = exitCell.y*CELL;
+    ctx.fillStyle = `rgba(0,230,118,${0.25*g})`; ctx.fillRect(X-4, Y-4, CELL+8, CELL+8);
+    ctx.fillStyle = '#00e676'; ctx.fillRect(X+5, Y+5, CELL-10, CELL-10);
+    ctx.fillStyle = '#0b3d22'; ctx.font = 'bold 20px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('⇧', X + CELL/2, Y + CELL/2 + 1);
+  }
+  drawSnake(t);
+  // lava
+  if (lavaY < ROWS + 1){
+    const top = lavaY * CELL;
+    ctx.fillStyle = 'rgba(255,45,149,.85)';
+    ctx.beginPath(); ctx.moveTo(0, cv.height);
+    for (let x = 0; x <= cv.width; x += 12) ctx.lineTo(x, top + Math.sin(x/30 + now/250) * 5);
+    ctx.lineTo(cv.width, cv.height); ctx.fill();
+  }
+}
+
+function banner(title, sub){
+  ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = 'bold 40px "Segoe UI",Arial'; ctx.fillText(title, cv.width/2, cv.height/2 - 18);
+  ctx.font = '18px "Segoe UI",Arial'; ctx.fillText(sub, cv.width/2, cv.height/2 + 24);
+}
+function hint(text){
+  ctx.font = 'bold 18px "Segoe UI",Arial';
+  const w = ctx.measureText(text).width + 30;
+  ctx.fillStyle = 'rgba(0,0,0,.55)';
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(cv.width/2 - w/2, cv.height - 60, w, 38, 19) : ctx.rect(cv.width/2 - w/2, cv.height - 60, w, 38); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, cv.width/2, cv.height - 41);
+}
+function bigText(text){
+  ctx.font = 'bold 44px "Segoe UI",Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.strokeText(text, cv.width/2, 70);
+  ctx.fillStyle = '#ffd60a'; ctx.fillText(text, cv.width/2, 70);
+}
+
+// ================== main loop ==================
+let lastFrame = performance.now();
+function loop(now){
+  requestAnimationFrame(loop);
+  const dt = Math.min(100, now - lastFrame); lastFrame = now;
+  const running = state === 'play' && !paused && started;
+  if (running){
+    acc += dt;
+    if (M.tomb) updateLava(dt);
+    while (acc >= speed && state === 'play'){
+      acc -= speed;
+      M.tomb ? stepTomb() : stepClassic();
+    }
+  }
+  const t = running ? Math.min(1, acc / speed) : 1;
+  if (state === 'menu' && screen === 'main') drawMenuSnake(now);
+  else draw(t, now);
+}
+
+// ================== input ==================
+const UP = {x:0,y:-1}, DOWN = {x:0,y:1}, LEFT = {x:-1,y:0}, RIGHT = {x:1,y:0};
+const DIRS = {ArrowUp:UP, w:UP, W:UP, ArrowDown:DOWN, s:DOWN, S:DOWN,
+              ArrowLeft:LEFT, a:LEFT, A:LEFT, ArrowRight:RIGHT, d:RIGHT, D:RIGHT};
+
+function turn(d){
+  if (state !== 'play' || paused) return;
+  if (M.tomb){
+    queue = [d];                         // remember the latest swipe
+    if (!started){ started = true; acc = speed; }
+    return;
+  }
+  const last = queue.length ? queue[queue.length-1] : dir;
+  if (d.x === -last.x && d.y === -last.y) return;           // no reversing
+  if (!(d.x === last.x && d.y === last.y) && queue.length < 3) queue.push(d);
+  if (!started){ started = true; acc = speed; }
+}
+
+document.addEventListener('keydown', e => {
+  if (state === 'menu'){
+    if (screen === 'main'){
+      // arrow keys move between the title-screen buttons
+      const btns = [...document.querySelectorAll('.mm-btns .mm-btn')];
+      let i = btns.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S'){ e.preventDefault(); btns[(i + 1) % btns.length].focus(); }
+      else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W'){ e.preventDefault(); btns[(i - 1 + btns.length) % btns.length].focus(); }
+      else if ((e.key === 'Enter' || e.key === ' ') && i < 0){ e.preventDefault(); showMenu(); }
+      return;
+    }
+    if (e.key === 'Escape'){ showMain(); return; }
+    if (screen === 'modes'){
+      const n = parseInt(e.key, 10);
+      if (n >= 1 && n <= MODE_KEYS.length) start(MODE_KEYS[n-1]);
+    }
+    return;
+  }
+  if (e.key === 'Escape'){ showMain(); return; }
+  if (e.key === ' '){
+    e.preventDefault();
+    if (state === 'over') start(mode);
+    else if (state === 'play' && started) paused = !paused;
+    return;
+  }
+  const d = DIRS[e.key];
+  if (!d) return;
+  e.preventDefault();
+  turn(d);
 });
 
-canvas.addEventListener('click', () => { if (over) reset(); });
+// swipe controls for phones
+let touch = null;
+cv.addEventListener('touchstart', e => { const t = e.touches[0]; touch = {x:t.clientX, y:t.clientY}; e.preventDefault(); }, {passive:false});
+cv.addEventListener('touchmove', e => {
+  if (!touch) return;
+  const t = e.touches[0], dx = t.clientX - touch.x, dy = t.clientY - touch.y;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+  turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? RIGHT : LEFT) : (dy > 0 ? DOWN : UP));
+  touch = {x:t.clientX, y:t.clientY};
+  e.preventDefault();
+}, {passive:false});
+cv.addEventListener('touchend', () => touch = null);
 
-reset();
+$('menuBtn').onclick = showMain;
+$('modesBtn').onclick = showMenu;
+$('againBtn').onclick = () => start(mode);
+$('modesBack').onclick = showMain;
+$('mmPlay').onclick = showMenu;
+$('mmModes').onclick = showMenu;
+$('mmHow').onclick = () => showInfo('how');
+$('mmScores').onclick = () => showInfo('scores');
+$('infoBack').onclick = showMain;
+
+showMain();
+requestAnimationFrame(loop);
 </script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 # assets
 
-Put your snake head picture here and name it **`head.png`**.
+- **`head.png`**: your snake head picture. It shows up in-game and on the main menu.
+- **`apple.png`** (optional): a real apple photo. If it's here, it replaces the drawn apple everywhere.
 
-- Square images look best (e.g. 256×256).
-- A transparent background (PNG) looks cleanest on the board.
-- If `head.png` is missing, the game draws a plain orange head instead.
+Square PNGs with a transparent background look best (e.g. 256×256).
+If a file is missing, the game draws its own version instead.
