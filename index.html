@@ -42,36 +42,49 @@
   #wrap.onmain #bar{display:none}
   .screen{position:absolute;inset:0;background:#fff;color:#111;overflow:hidden}
   .screen[hidden]{display:none}
-  .marker{font-family:"Permanent Marker","Comic Sans MS",cursive}
-  .chunky{font-family:"Luckiest Guy",Impact,"Arial Black",sans-serif}
-  .mm-durr{position:absolute;left:3%;top:3%;font-size:9cqw;color:#2fcf2f;transform:rotate(-9deg);margin:0;line-height:1}
-  .mm-juan{position:absolute;left:24%;top:9%;font:700 7.6cqw/1 "Times New Roman",Georgia,serif;letter-spacing:.02em;margin:0}
-  .mm-logo{position:absolute;left:85%;top:1%;width:12cqw;transform:rotate(12deg);filter:drop-shadow(2px 4px 3px rgba(0,0,0,.35))}
-  .mm-tm{position:absolute;left:82%;top:5%;font:700 2cqw Arial}
-  .mm-ver{position:absolute;left:27%;top:20%;font:700 4.6cqw/1 Arial,sans-serif;margin:0}
-  .mm-ver small{display:inline-block;vertical-align:middle;margin-left:1.2cqw;font:400 1.9cqw/1.25 "Comic Sans MS",cursive;color:#777;margin-top:.6cqw}
-  .board{position:absolute;left:5%;top:30%;width:47%;height:43%;background:#151515;border:1.6cqw solid #a65a1e;
-         box-shadow:inset 0 0 0 .4cqw #6b3510, 3px 6px 0 rgba(0,0,0,.15);transform:rotate(-4deg);border-radius:.6cqw}
-  .board span{position:absolute;white-space:nowrap;line-height:1}
-  .chalk1{left:6%;top:8%;font-size:7cqw;color:#3ce26b;transform:rotate(28deg);transform-origin:left}
-  .chalk2{right:6%;top:12%;font-size:5.2cqw;color:#45d6e8;transform:rotate(-6deg)}
-  .chalk3{left:8%;bottom:10%;font-size:4.4cqw;color:#ffcf33;transform:rotate(-14deg)}
-  .chalk4{right:5%;bottom:6%;font-size:3.6cqw;color:#ff6b6b;transform:rotate(8deg)}
-  #mmSnake{position:absolute;left:0;bottom:5%;width:60%;height:auto;pointer-events:none}
-  .mm-btns{position:absolute;right:3%;top:27%;width:41%;display:flex;flex-direction:column;align-items:center;gap:1.4cqw}
+  .mm-bg{background:repeating-conic-gradient(#aad751 0 25%,#a2d149 0 50%) 0 0/11.76cqw 11.76cqw}
+  .mm-title{position:absolute;left:0;right:0;top:4%;text-align:center;margin:0;line-height:.95;color:#fff;
+            text-shadow:1px 1px 0 #2f5a17,2px 2px 0 #2f5a17,3px 3px 0 #2f5a17,4px 4px 0 #2f5a17,5px 5px 0 #2f5a17,6px 6px 0 #2f5a17,7px 8px 3px rgba(0,0,0,.3)}
+  .mm-title .t1{display:inline-block;font-size:9cqw;transform:rotate(-3deg)}
+  .mm-title .t2{display:inline-block;font-size:13cqw;color:#ffd60a;transform:rotate(2deg);
+            text-shadow:1px 1px 0 #9a6b00,2px 2px 0 #9a6b00,3px 3px 0 #9a6b00,4px 4px 0 #9a6b00,5px 5px 0 #9a6b00,6px 6px 0 #9a6b00,7px 7px 0 #9a6b00,8px 10px 3px rgba(0,0,0,.3)}
+  .mm-logo{position:absolute;width:14cqw;filter:drop-shadow(3px 6px 4px rgba(0,0,0,.35));animation:bob 2.4s ease-in-out infinite}
+  .mm-logo.a1{left:6%;top:23%;--rot:-14deg}
+  .mm-logo.a2{right:6%;top:21%;--rot:12deg;animation-delay:-1.2s}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(var(--rot))}50%{transform:translateY(-1.5cqw) rotate(var(--rot))}}
+  #mmSnake{position:absolute;left:0;bottom:0;width:100%;height:auto;pointer-events:none}
+  .mm-btns{position:absolute;left:0;right:0;top:35%;display:flex;flex-direction:column;align-items:center;gap:1.1cqw}
   .mm-btn{background:none;border:0;cursor:pointer;padding:0;line-height:1;color:var(--c);
           text-shadow:1px 1px 0 var(--d),2px 2px 0 var(--d),3px 3px 0 var(--d),4px 4px 0 var(--d),5px 5px 0 var(--d),6px 7px 2px rgba(0,0,0,.35);
           transform:rotate(var(--r));transition:transform .12s;white-space:nowrap}
   .mm-btn:hover,.mm-btn:focus-visible{transform:rotate(var(--r)) scale(1.1);outline:none}
   .mm-btn:focus-visible{text-decoration:underline;text-decoration-thickness:.5cqw}
-  .mm-play{--c:#3db8ff;--d:#0a5f99;--r:-5deg;font-size:12cqw}
-  .mm-modes{--c:#35d42d;--d:#137a0f;--r:4deg;font-size:7.6cqw}
-  .mm-how{--c:#ffc61a;--d:#a36b00;--r:-3deg;font-size:5.8cqw}
-  .mm-scores{--c:#c35cf0;--d:#5d1a80;--r:2deg;font-size:5.4cqw}
-  .mm-select{position:absolute;left:4%;bottom:3%;font:700 2.6cqw Arial;display:flex;align-items:center;gap:1cqw}
-  .mm-select i{font-style:normal;background:#111;color:#4caf50;border-radius:50%;width:3.6cqw;height:3.6cqw;display:grid;place-items:center;font-size:2cqw}
-  .mm-copy{position:absolute;right:3%;bottom:2%;text-align:right;font:3cqw "Comic Sans MS",cursive}
-  .mm-copy small{display:block;font-size:1.5cqw}
+  .mm-play{--c:#3db8ff;--d:#0a5f99;--r:-5deg;font-size:10.5cqw}
+  .mm-multi{--c:#22d3ee;--d:#0b6577;--r:3deg;font-size:7.2cqw}
+  .mm-modes{--c:#ff5b3a;--d:#8f2410;--r:-3deg;font-size:6.6cqw}
+  .mm-how{--c:#ffc61a;--d:#a36b00;--r:2deg;font-size:5.4cqw}
+  .mm-scores{--c:#c35cf0;--d:#5d1a80;--r:-2deg;font-size:5cqw}
+  .mm-warn{position:absolute;left:50%;transform:translateX(-50%);top:31%;color:#fff;background:#c62828;font:700 2.2cqw Arial;padding:.5cqw 1.6cqw;border-radius:1.5cqw;white-space:nowrap}
+  .mm-warn:empty{display:none}
+  .mm-hint{position:absolute;left:50%;transform:translateX(-50%);bottom:2%;text-align:center;color:#fff;font:700 2.3cqw/1.4 Arial;background:rgba(20,40,10,.6);padding:.6cqw 2cqw;border-radius:2cqw;white-space:nowrap}
+  .mp-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqw;color:#fff}
+  .mp-screen[hidden]{display:none}
+  .mp-title{margin:0 0 1cqw;font-size:10cqw;line-height:1;color:#fff;transform:rotate(-3deg);
+            text-shadow:1px 1px 0 #2f5a17,2px 2px 0 #2f5a17,3px 3px 0 #2f5a17,4px 4px 0 #2f5a17,5px 5px 0 #2f5a17,6px 7px 3px rgba(0,0,0,.3)}
+  .mp-screen input{font:inherit;font-family:"Luckiest Guy",Impact,sans-serif;font-size:4.4cqw;text-align:center;
+            border:.6cqw solid #2f5a17;border-radius:2cqw;padding:1cqw 2cqw;width:46cqw;color:#202124;outline:none}
+  .mp-screen input:focus{border-color:#ffd60a}
+  #mpCode{width:24cqw;text-transform:uppercase;letter-spacing:.3em}
+  .mp-label{font:700 2.6cqw Arial;display:flex;flex-direction:column;align-items:center;gap:.8cqw}
+  .mp-row{display:flex;align-items:center;gap:3cqw}
+  .mp-or{font:700 2.6cqw Arial;opacity:.9}
+  .mp-create{--c:#3db8ff;--d:#0a5f99;--r:-3deg;font-size:7.4cqw}
+  .mp-joinbtn{--c:#ffc61a;--d:#a36b00;--r:3deg;font-size:6.4cqw}
+  .mp-bots{--c:#c35cf0;--d:#5d1a80;--r:-2deg;font-size:4.6cqw}
+  #mpStatus{font:700 2.5cqw Arial;background:rgba(0,0,0,.45);padding:.8cqw 2.2cqw;border-radius:2cqw;max-width:85%;text-align:center}
+  #mpStatus:empty{display:none}
+  #shareBtn{background:#ffd60a;color:#202124;font-weight:700}
+  #shareBtn:hover{background:#ffe45c}
   #info{display:flex;flex-direction:column;align-items:center;padding:4% 7%}
   #info[hidden]{display:none}
   #info h2{margin:0 0 3cqw;font-size:8cqw;color:var(--c,#3db8ff);text-shadow:1px 1px 0 #0003,2px 2px 0 #0003,3px 3px 0 #0003,4px 4px 0 #0003;transform:rotate(-3deg)}
@@ -83,40 +96,49 @@
   #infoBack{margin-top:auto;font-size:5cqw;--c:#ff5a5a;--d:#8c1d1d;--r:-2deg}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
 </head>
 <body>
 <div id="wrap">
   <div id="bar">
     <h1 id="title">Durr Durr Juan</h1>
     <div id="stats"><span id="scoreTxt">🍎 0</span><span id="bestTxt">🏆 0</span></div>
+    <button id="shareBtn" hidden title="Copy invite link">🔗 Invite</button>
     <button id="menuBtn">Menu</button>
   </div>
   <div id="stage">
     <canvas id="game"></canvas>
 
     <!-- title screen -->
-    <div id="main" class="screen">
-      <p class="mm-durr marker">Durr Durr</p>
-      <p class="mm-juan">JUAN'S SNAKE</p>
-      <span class="mm-tm">™</span>
-      <img class="mm-logo" id="logoApple" alt="">
-      <p class="mm-ver">V3.0<small>Be sure to eat<br>your apples!</small></p>
-      <div class="board">
-        <span class="chalk1 chunky">SLITHER</span>
-        <span class="chalk2 chunky">DURR!</span>
-        <span class="chalk3 chunky">APPLES</span>
-        <span class="chalk4 chunky">+1</span>
-      </div>
-      <canvas id="mmSnake" width="640" height="300"></canvas>
+    <div id="main" class="screen mm-bg">
+      <h1 class="mm-title chunky"><span class="t1">DURR DURR JUAN</span><br><span class="t2">SNAKE</span></h1>
+      <img class="mm-logo a1" id="logoApple" alt="">
+      <img class="mm-logo a2" id="logoApple2" alt="">
+      <canvas id="mmSnake" width="1000" height="200"></canvas>
       <div class="mm-btns">
         <button class="mm-btn chunky mm-play" id="mmPlay">PLAY</button>
+        <button class="mm-btn chunky mm-multi" id="mmMulti">MULTIPLAYER</button>
         <button class="mm-btn chunky mm-modes" id="mmModes">MODES</button>
         <button class="mm-btn chunky mm-how" id="mmHow">HOW TO PLAY</button>
         <button class="mm-btn chunky mm-scores" id="mmScores">HIGH SCORES</button>
       </div>
-      <div class="mm-select"><i>⏎</i> Select</div>
-      <div class="mm-copy">©2026 Juan Games<small>©1998-2026 Durr Interactive. All apples reserved.</small></div>
+      <div class="mm-hint">↑ ↓ to pick · Enter to select</div>
+      <div class="mm-warn" id="headStatus"></div>
+    </div>
+
+    <!-- multiplayer lobby -->
+    <div id="mp" class="screen mm-bg mp-screen" hidden>
+      <h2 class="mp-title chunky">MULTIPLAYER</h2>
+      <label class="mp-label">Your name<input id="mpName" maxlength="14" autocomplete="off"></label>
+      <button class="mm-btn chunky mp-create" id="mpCreate">CREATE ROOM</button>
+      <div class="mp-or">or join a friend's room</div>
+      <div class="mp-row">
+        <input id="mpCode" maxlength="4" placeholder="CODE" autocomplete="off">
+        <button class="mm-btn chunky mp-joinbtn" id="mpJoin">JOIN</button>
+      </div>
+      <button class="mm-btn chunky mp-bots" id="mpBots">PLAY WITH BOTS</button>
+      <div id="mpStatus"></div>
+      <button class="back" id="mpBack">← Back</button>
     </div>
 
     <!-- how to play / high scores -->
@@ -158,11 +180,26 @@ cv.height = ROWS * CELL;
 const $ = id => document.getElementById(id);
 
 // Put your picture at assets/head.png
-const headImg = new Image();
-let headReady = false;
-headImg.onload = () => headReady = true;
-headImg.onerror = () => headReady = false;
-headImg.src = 'assets/head.png';
+// ---------- snake head ----------
+// To change the head, replace assets/head.png in the GitHub repo.
+// The first of these names found in assets/ is used.
+const HEAD_FILES = ['head.png','Head.png','HEAD.PNG','head.PNG','head.png.png','head.jpg','head.jpeg','head.webp','head.gif',
+                    'snake head.png','snake-head.png','snakehead.png','snake_head.png','Snake Head.png'];
+const BUST = '?v=' + Date.now();   // always fetch the newest picture, never an old cached one
+let headImg = new Image(), headReady = false;
+
+function loadHead(i = 0){
+  const el = document.getElementById('headStatus');
+  if (i >= HEAD_FILES.length){
+    headReady = false;
+    if (el) el.textContent = 'No head picture found: add assets/head.png to the repo';
+    return;
+  }
+  const img = new Image();
+  img.onload = () => { headImg = img; headReady = true; if (el) el.textContent = ''; };
+  img.onerror = () => loadHead(i + 1);
+  img.src = 'assets/' + encodeURIComponent(HEAD_FILES[i]) + BUST;
+}
 
 // ---------- realistic apple ----------
 // Painted once into an offscreen canvas. If you drop a real photo at
@@ -269,10 +306,90 @@ function makeAppleSprite(S){
   return c;
 }
 let appleSprite = makeAppleSprite(192);
+
+// ---------- rotten, squashed apple (the hazard in Tomb Run) ----------
+function makeRottenSprite(S){
+  const c = document.createElement('canvas'); c.width = c.height = S;
+  const g = c.getContext('2d');
+  const cx = S * 0.5, cy = S * 0.6;
+  const rr = (a, b) => a + Math.random() * (b - a);
+  const blob = (x, y, rx, ry, bumps, wob) => {
+    g.beginPath();
+    for (let i = 0; i <= bumps; i++){
+      const a = i / bumps * Math.PI * 2, k = 1 + Math.sin(a * 3 + wob) * 0.12 + Math.sin(a * 7 + wob * 2) * 0.07;
+      const px = x + Math.cos(a) * rx * k, py = y + Math.sin(a) * ry * k;
+      i ? g.lineTo(px, py) : g.moveTo(px, py);
+    }
+    g.closePath();
+  };
+  // juice splat on the floor
+  blob(cx, cy + S*0.1, S*0.46, S*0.2, 40, rr(0, 6));
+  const sp = g.createRadialGradient(cx, cy + S*0.1, 0, cx, cy + S*0.1, S*0.46);
+  sp.addColorStop(0, 'rgba(95,70,20,.85)'); sp.addColorStop(1, 'rgba(70,60,15,.35)');
+  g.fillStyle = sp; g.fill();
+  for (let i = 0; i < 7; i++){             // drips flung out
+    const a = rr(0, Math.PI*2), d = rr(S*0.38, S*0.47);
+    g.fillStyle = 'rgba(90,65,18,.7)';
+    g.beginPath(); g.ellipse(cx + Math.cos(a)*d, cy + S*0.1 + Math.sin(a)*d*0.45, rr(2,5)*S/96, rr(1.5,3.5)*S/96, a, 0, Math.PI*2); g.fill();
+  }
+  // the squashed apple body: wide, flat, brown and bruised
+  blob(cx, cy, S*0.36, S*0.2, 48, rr(0, 6));
+  const body = g.createRadialGradient(cx - S*0.1, cy - S*0.08, S*0.02, cx, cy, S*0.4);
+  body.addColorStop(0, '#9b5a2a'); body.addColorStop(0.45, '#6e3a17'); body.addColorStop(0.8, '#45230c'); body.addColorStop(1, '#2a1406');
+  g.fillStyle = body; g.fill();
+  g.save(); g.clip();
+  // leftover patches of dull red skin
+  for (let i = 0; i < 5; i++){
+    g.fillStyle = `rgba(${130 + rr(0,40)|0},30,20,${rr(.35,.6)})`;
+    g.beginPath(); g.ellipse(cx + rr(-S*.25, S*.25), cy + rr(-S*.12, S*.1), rr(S*.04, S*.09), rr(S*.025, S*.05), rr(0,3), 0, Math.PI*2); g.fill();
+  }
+  // wrinkles and splits
+  g.strokeStyle = 'rgba(25,10,2,.75)'; g.lineCap = 'round';
+  for (let i = 0; i < 9; i++){
+    g.lineWidth = rr(1, 2.6) * S / 96;
+    const x0 = cx + rr(-S*.3, S*.3), y0 = cy + rr(-S*.14, S*.12);
+    g.beginPath(); g.moveTo(x0, y0);
+    g.quadraticCurveTo(x0 + rr(-S*.08, S*.08), y0 + rr(-S*.04, S*.04), x0 + rr(-S*.14, S*.14), y0 + rr(-S*.05, S*.05)); g.stroke();
+  }
+  // mushy exposed flesh
+  blob(cx + S*0.08, cy - S*0.02, S*0.1, S*0.055, 20, rr(0, 6));
+  g.fillStyle = '#c9a25a'; g.fill();
+  g.fillStyle = 'rgba(110,70,20,.6)'; circle2(g, cx + S*0.1, cy - S*0.015, S*0.04);
+  // mold: fuzzy grey-green patches
+  for (let p = 0; p < 3; p++){
+    const mx = cx + rr(-S*.22, S*.2), my = cy + rr(-S*.1, S*.06);
+    for (let i = 0; i < 40; i++){
+      const a = rr(0, Math.PI*2), d = Math.sqrt(Math.random()) * S * 0.06;
+      g.fillStyle = Math.random() < .5 ? 'rgba(190,205,170,.55)' : 'rgba(120,150,95,.5)';
+      circle2(g, mx + Math.cos(a)*d, my + Math.sin(a)*d*0.7, rr(0.8, 2) * S / 96);
+    }
+  }
+  // dark rot spots
+  for (let i = 0; i < 8; i++){
+    g.fillStyle = 'rgba(20,8,0,.55)';
+    g.beginPath(); g.ellipse(cx + rr(-S*.28, S*.28), cy + rr(-S*.13, S*.12), rr(2,6)*S/96, rr(1.5,4)*S/96, rr(0,3), 0, Math.PI*2); g.fill();
+  }
+  // a dull wet shine
+  const hi = g.createRadialGradient(cx - S*0.14, cy - S*0.1, 0, cx - S*0.14, cy - S*0.1, S*0.12);
+  hi.addColorStop(0, 'rgba(255,230,180,.35)'); hi.addColorStop(1, 'rgba(255,230,180,0)');
+  g.fillStyle = hi; g.fillRect(0, 0, S, S);
+  g.restore();
+  // bent, broken stem lying on top
+  g.strokeStyle = '#2b1a0c'; g.lineWidth = S * 0.035; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(cx - S*0.02, cy - S*0.12); g.quadraticCurveTo(cx + S*0.06, cy - S*0.2, cx + S*0.14, cy - S*0.17); g.stroke();
+  // a shrivelled brown leaf
+  g.fillStyle = '#5a4a1c';
+  g.beginPath(); g.ellipse(cx - S*0.13, cy - S*0.15, S*0.08, S*0.03, -0.4, 0, Math.PI*2); g.fill();
+  g.strokeStyle = 'rgba(30,20,5,.6)'; g.lineWidth = S*0.008;
+  g.beginPath(); g.moveTo(cx - S*0.2, cy - S*0.12); g.lineTo(cx - S*0.06, cy - S*0.18); g.stroke();
+  return c;
+}
+function circle2(g, x, y, r){ g.beginPath(); g.arc(x, y, r, 0, Math.PI*2); g.fill(); }
+const rottenSprite = makeRottenSprite(160);
 const applePhoto = new Image();
-applePhoto.onload = () => { appleSprite = applePhoto; document.getElementById('logoApple').src = applePhoto.src; };
-applePhoto.src = 'assets/apple.png';
-document.getElementById('logoApple').src = appleSprite.toDataURL();
+applePhoto.onload = () => { appleSprite = applePhoto; document.getElementById('logoApple').src = document.getElementById('logoApple2').src = applePhoto.src; };
+applePhoto.src = 'assets/apple.png?v=' + Date.now();
+document.getElementById('logoApple').src = document.getElementById('logoApple2').src = appleSprite.toDataURL();
 
 // floating "durr" text when you eat an apple
 let popups = [];
@@ -285,7 +402,7 @@ const MODES = {
   endless: {name:'Endless',  icon:'♾️', desc:'You can\'t die. Biting yourself chops off your tail.', speed:120, wrap:true, noDeath:true},
   feast:   {name:'Feast',    icon:'🍽️', desc:'Five apples on the board at once.', speed:120, apples:5},
   portal:  {name:'Portal',   icon:'🌀', desc:'Go in one portal, come out its twin.', speed:125, portals:true},
-  tomb:    {name:'Tomb Run', icon:'🗿', desc:'Slide until you hit a wall. Grab coins, dodge spikes, reach the exit before the lava rises.', speed:30, tomb:true, wide:true},
+  tomb:    {name:'Tomb Run', icon:'🗿', desc:'Slide until you hit a wall. Grab apples, dodge the rotten ones, reach the exit before the lava rises.', speed:30, tomb:true, wide:true},
 };
 const MODE_KEYS = Object.keys(MODES);
 
@@ -301,7 +418,7 @@ let apples = [], rocks = [], portals = [];
 let score = 0, best = 0, speed = 120, started = false, paused = false, acc = 0;
 // tomb run
 let walls = [], spikes = new Set(), coins = new Set(), exitCell = null, level = 1, moving = false;
-let lavaY = 99, bannerUntil = 0, bannerText = '';
+let lavaY = 99, bannerUntil = 0, bannerText = '', tombPlan = [];
 const TRAIL = 6;
 
 const key = (x,y) => x + ',' + y;
@@ -400,14 +517,25 @@ function stepClassic(){
 const isWall = (x,y) => x < 0 || y < 0 || x >= COLS || y >= ROWS || walls[y][x];
 
 function newLevel(){
-  for (let tries = 0; tries < 500; tries++) if (genTomb()) break;
+  // keep trying until we get a level that can be beaten; if it's hard to find one,
+  // use fewer rotten apples and a closer exit (never keep a half-made level)
+  let ok = false;
+  for (let tries = 0; !ok; tries++){
+    const spikeScale = tries < 150 ? 1 : tries < 300 ? 0.5 : 0;
+    const minMoves = tries < 400 ? 3 + Math.min(level, 5) : tries < 800 ? 3 : 1;
+    ok = genTomb(spikeScale, minMoves);
+    if (tries > 3000) break;   // practically impossible; genTomb always succeeds long before this
+  }
   dir = null; moving = false; queue = []; started = false; acc = 0;
   lastDir = {x:0,y:-1};
   lavaY = ROWS + 2;
   bannerText = 'Level ' + level; bannerUntil = performance.now() + 1400;
 }
 
-function genTomb(){
+function lavaRate(){ return Math.min(0.6, 0.2 + 0.04 * level); }   // rows per second
+
+function genTomb(spikeScale = 1, minMoves = 3){
+  exitCell = null;
   walls = Array.from({length:ROWS}, () => Array(COLS).fill(true));
   // carve a maze on odd cells
   const sx = 1 + 2*rand((COLS-1)/2), sy = 1 + 2*rand((ROWS-1)/2);
@@ -439,42 +567,57 @@ function genTomb(){
 
   // spikes
   spikes = new Set();
-  const nSpikes = Math.min(3 + level * 2, 22);
+  const nSpikes = Math.round(Math.min(3 + level * 2, 22) * spikeScale);
   for (let i = 0; i < nSpikes * 3 && spikes.size < nSpikes; i++){
     const f = floors[rand(floors.length)];
     if (Math.abs(f.x-startPos.x) + Math.abs(f.y-startPos.y) < 3) continue;
     spikes.add(key(f.x,f.y));
   }
 
-  // explore every safe slide from the start
-  const depth = new Map([[key(startPos.x,startPos.y), 0]]);
-  const traversed = new Set();
-  const q = [startPos];
-  while (q.length){
-    const cur = q.shift(), d0 = depth.get(key(cur.x,cur.y));
+  // Plan every move a player could make, racing the lava. A player gets THINK seconds
+  // before each slide, and each cell of sliding takes one tick. A slide only counts if it
+  // never touches a rotten apple and the head stays safely above the lava the whole way.
+  const THINK = 0.9, CELL_T = MODES.tomb.speed / 1000, SAFE = 1.6;
+  const lavaAt = t => ROWS + 2 - lavaRate() * t;
+  const safe = (y, t) => y + SAFE < lavaAt(t);
+  const sk = key(startPos.x, startPos.y);
+  const arrive = new Map([[sk, 0]]), depth = new Map([[sk, 0]]);
+  const traversed = new Set(), parent = new Map();
+  const open = [{x: startPos.x, y: startPos.y, t: 0, d: 0}];
+  while (open.length){
+    open.sort((a, b) => a.t - b.t);
+    const cur = open.shift();
+    if (cur.t > arrive.get(key(cur.x, cur.y))) continue;      // already found a faster way here
+    const leave = cur.d === 0 ? 0 : cur.t + THINK;              // lava waits for your first move
+    if (!safe(cur.y, leave)) continue;
     for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
-      let x = cur.x, y = cur.y; const path = []; let dead = false;
+      let x = cur.x, y = cur.y, t = leave; const path = []; let dead = false;
       while (!isWall(x+dx, y+dy)){
-        x += dx; y += dy; path.push(key(x,y));
-        if (spikes.has(key(x,y))){ dead = true; break; }
+        x += dx; y += dy; t += CELL_T; path.push(key(x,y));
+        if (spikes.has(key(x,y)) || !safe(y, t)){ dead = true; break; }
       }
       if (dead || !path.length) continue;
       path.forEach(k => traversed.add(k));
       const k = key(x,y);
-      if (!depth.has(k)){ depth.set(k, d0+1); q.push({x,y}); }
+      if (!arrive.has(k) || t < arrive.get(k)){ arrive.set(k, t); depth.set(k, cur.d + 1); parent.set(k, [key(cur.x, cur.y), dx, dy]); open.push({x, y, t, d: cur.d + 1}); }
     }
   }
-  if (depth.size < 8) return false;
+  if (depth.size < Math.min(8, minMoves + 2)) return false;
 
   // exit: far away (in moves) and high up (away from the lava)
-  let bestScore = -1; exitCell = null;
+  let bestScore = -1;
   for (const [k,d] of depth){
-    if (d < 3 + Math.min(level,5)) continue;
+    if (d < minMoves) continue;
     const [x,y] = k.split(',').map(Number);
-    const s = d * 2 + (ROWS - y) * 1.5 + Math.random();
-    if (s > bestScore){ bestScore = s; exitCell = {x,y}; }
+    const sc = d * 2 + (ROWS - y) * 1.5 + Math.random();
+    if (sc > bestScore){ bestScore = sc; exitCell = {x,y}; }
   }
   if (!exitCell) return false;
+
+  // remember one winning route (handy for testing that every level can be beaten)
+  tombPlan = [];
+  for (let k = key(exitCell.x, exitCell.y); parent.has(k); k = parent.get(k)[0])
+    tombPlan.unshift({x: parent.get(k)[1], y: parent.get(k)[2]});
 
   coins = new Set(traversed);
   coins.delete(key(startPos.x,startPos.y));
@@ -497,8 +640,14 @@ function stepTomb(){
       snake.unshift(h);
       if (snake.length > TRAIL) snake.pop();
       const k = key(h.x,h.y);
-      if (coins.has(k)){ coins.delete(k); score++; updateHud(); }
-      if (spikes.has(k)){ prev = snake.map((p,i) => old[i] || {...p}); return die('Spiked!'); }
+      if (coins.has(k)){
+        coins.delete(k); score++; updateHud();
+        const now = performance.now();
+        if (!popups.length || now - popups[popups.length - 1].t > 350)
+          popups.push({x: h.x*CELL + CELL/2, y: h.y*CELL, t: now, rot: (Math.random() - 0.5) * 0.5,
+                       color: DURR_COLORS[rand(DURR_COLORS.length)]});
+      }
+      if (spikes.has(k)){ prev = snake.map((p,i) => old[i] || {...p}); return die('You ate a rotten apple! 🤢'); }
       if (same(h, exitCell)){ prev = snake.map(p => ({...p})); return levelUp(); }
     }
   } else if (snake.length > 1){
@@ -516,8 +665,7 @@ function levelUp(){
 }
 
 function updateLava(dt){
-  const rate = Math.min(0.6, 0.2 + 0.04 * level);   // rows per second
-  lavaY -= rate * dt / 1000;
+  lavaY -= lavaRate() * dt / 1000;
   if (snake[0].y + 0.8 > lavaY) die('The lava got you!');
 }
 
@@ -549,7 +697,9 @@ function showScreen(name){
   $('main').hidden = name !== 'main';
   $('info').hidden = name !== 'info';
   $('menu').hidden = name !== 'modes';
-  $('wrap').classList.toggle('onmain', name === 'main' || name === 'info');
+  $('mp').hidden = name !== 'mp';
+  $('shareBtn').hidden = true;
+  $('wrap').classList.toggle('onmain', name === 'main' || name === 'info' || name === 'mp');
 }
 
 function showMain(){
@@ -563,16 +713,28 @@ function showInfo(kind){
   if (kind === 'scores'){
     title.textContent = 'HIGH SCORES'; title.style.setProperty('--c', '#c35cf0');
     body.innerHTML = '<table>' + MODE_KEYS.map(k =>
-      `<tr><td>${MODES[k].icon} ${MODES[k].name}</td><td>🏆 ${store.get(k)}</td></tr>`).join('') + '</table>';
+      `<tr><td>${MODES[k].icon} ${MODES[k].name}</td><td>🏆 ${store.get(k)}</td></tr>`).join('') +
+      `<tr><td>🌐 Multiplayer (longest snake)</td><td>🏆 ${store.get('mp')}</td></tr>` + '</table>';
   } else {
     title.textContent = 'HOW TO PLAY'; title.style.setProperty('--c', '#ffc61a');
     body.innerHTML = `
       <p><b>Move:</b> arrow keys, WASD, or swipe on a phone.</p>
       <p><b>Pause:</b> Space &nbsp;·&nbsp; <b>Menu:</b> Esc</p>
       <p>Eat apples to grow. Every apple gets you a <b>durr</b>. Don't crash into the walls or yourself.</p>
+      <p>🌐 <b>Multiplayer</b>: like slither.io. Create a room and send friends the code or invite link. Steer with the mouse (or ←/→), hold click / Space / ↑ to boost. Crash your head into another snake and you're food.</p>
       <p>${MODE_KEYS.map(k => `${MODES[k].icon} <b>${MODES[k].name}</b>: ${MODES[k].desc}`).join('<br>')}</p>`;
   }
   setTimeout(() => $('infoBack').focus({preventScroll:true}), 0);
+}
+
+function showMP(roomCode){
+  showScreen('mp');
+  let n = '';
+  try { n = localStorage.getItem('juanSnake_name') || ''; } catch(e){}
+  $('mpName').value = n;
+  if (roomCode) $('mpCode').value = roomCode;
+  $('mpStatus').textContent = roomCode ? 'You were invited to room ' + roomCode + '. Type your name and press JOIN.' : '';
+  setTimeout(() => (n ? (roomCode ? $('mpJoin') : $('mpCreate')) : $('mpName')).focus({preventScroll:true}), 0);
 }
 
 function showMenu(){
@@ -595,7 +757,7 @@ function updateHud(){
   if (state === 'play' && M.noDeath && score > store.get(mode)) store.set(mode, score);
   best = Math.max(best, store.get(mode));
   $('title').textContent = M.icon + ' ' + M.name;
-  $('scoreTxt').textContent = (M.tomb ? 'Lv ' + level + '  🪙 ' : '🍎 ') + score;
+  $('scoreTxt').textContent = (M.tomb ? 'Lv ' + level + '  🍎 ' : '🍎 ') + score;
   $('bestTxt').textContent = '🏆 ' + Math.max(best, score);
 }
 
@@ -658,30 +820,34 @@ function drawPopups(now){
 // wiggling snake on the title screen
 const mmCv = document.getElementById('mmSnake'), mm = mmCv.getContext('2d');
 function drawMenuSnake(now){
-  mm.clearRect(0, 0, mmCv.width, mmCv.height);
+  const W = mmCv.width, H = mmCv.height;
+  mm.clearRect(0, 0, W, H);
+  // the snake slithers left to right across the bottom, then loops around
+  const len = 34, gap = 13, span = W + len*gap + 200;
+  const headX = (now / 4) % span - 100;
   const pts = [];
-  for (let i = 0; i <= 40; i++){
-    const x = 40 + i * 11;
-    pts.push({x, y: 190 + Math.sin(i / 5 - now / 260) * 34 * (0.4 + i / 60)});
+  for (let i = len; i >= 0; i--){
+    const x = headX - i * gap;
+    pts.push({x, y: H*0.55 + Math.sin(x / 45 - now / 300) * 26});
   }
   mm.lineCap = mm.lineJoin = 'round';
   for (let i = 0; i < pts.length - 1; i++){
     mm.strokeStyle = `hsl(223, 88%, ${72 - 14 * i / pts.length}%)`;
-    mm.lineWidth = 46 + i * 0.5;
+    mm.lineWidth = 44;
     mm.beginPath(); mm.moveTo(pts[i].x, pts[i].y); mm.lineTo(pts[i+1].x, pts[i+1].y); mm.stroke();
   }
   const h = pts[pts.length - 1];
   if (headReady){
-    mm.drawImage(headImg, h.x - 75, h.y - 85, 150, 150);
+    mm.drawImage(headImg, h.x - 60, h.y - 65, 120, 120);
   } else {
-    mm.fillStyle = '#4e7cf6'; mm.beginPath(); mm.arc(h.x, h.y, 50, 0, Math.PI*2); mm.fill();
+    mm.fillStyle = '#4e7cf6'; mm.beginPath(); mm.arc(h.x, h.y, 40, 0, Math.PI*2); mm.fill();
     for (const s of [-1, 1]){
-      mm.fillStyle = '#fff'; mm.beginPath(); mm.arc(h.x + 16, h.y + s*20, 15, 0, Math.PI*2); mm.fill();
-      mm.fillStyle = '#111'; mm.beginPath(); mm.arc(h.x + 21, h.y + s*20, 7, 0, Math.PI*2); mm.fill();
+      mm.fillStyle = '#fff'; mm.beginPath(); mm.arc(h.x + 14, h.y + s*16, 12, 0, Math.PI*2); mm.fill();
+      mm.fillStyle = '#111'; mm.beginPath(); mm.arc(h.x + 18, h.y + s*16, 6, 0, Math.PI*2); mm.fill();
     }
-    mm.strokeStyle = '#d6203a'; mm.lineWidth = 6;
-    const f = Math.sin(now / 120) > 0 ? 18 : 0;   // flicking tongue
-    mm.beginPath(); mm.moveTo(h.x + 48, h.y); mm.lineTo(h.x + 66 + f, h.y); mm.stroke();
+    mm.strokeStyle = '#d6203a'; mm.lineWidth = 5;
+    const f = Math.sin(now / 120) > 0 ? 14 : 0;   // flicking tongue
+    mm.beginPath(); mm.moveTo(h.x + 38, h.y); mm.lineTo(h.x + 52 + f, h.y); mm.stroke();
   }
 }
 
@@ -757,16 +923,24 @@ function drawTomb(t, now){
     if (x > 0 && !walls[y][x-1])          ctx.fillRect(X, Y, 4, CELL);
     if (x < COLS-1 && !walls[y][x+1])     ctx.fillRect(X+CELL-4, Y, 4, CELL);
   }
-  // coins
-  ctx.fillStyle = '#ffd60a';
-  coins.forEach(k => { const [x,y] = k.split(',').map(Number); circle(x*CELL + CELL/2, y*CELL + CELL/2, 4); });
-  // spikes
+  // apples to collect
+  const AS = CELL * 0.62;
+  coins.forEach(k => {
+    const [x,y] = k.split(',').map(Number);
+    ctx.drawImage(appleSprite, x*CELL + CELL/2 - AS/2, y*CELL + CELL/2 - AS/2, AS, AS);
+  });
+  // rotten apples (touch one and you're out), with flies buzzing around
+  const RS = CELL * 1.05;
   spikes.forEach(k => {
-    const [x,y] = k.split(',').map(Number), X = x*CELL, Y = y*CELL;
-    ctx.fillStyle = '#ff3b5c';
-    for (let i = 0; i < 3; i++){
-      const bx = X + 4 + i*(CELL-8)/3, w = (CELL-8)/3;
-      ctx.beginPath(); ctx.moveTo(bx, Y+CELL-5); ctx.lineTo(bx + w/2, Y+7); ctx.lineTo(bx + w, Y+CELL-5); ctx.fill();
+    const [x,y] = k.split(',').map(Number), cx = x*CELL + CELL/2, cy = y*CELL + CELL/2;
+    ctx.drawImage(rottenSprite, cx - RS/2, cy - RS/2, RS, RS);
+    for (let i = 0; i < 2; i++){
+      const a = now / (260 + i*90) + x*1.7 + y*2.3 + i*3;
+      const fx = cx + Math.cos(a) * CELL*0.32, fy = cy - CELL*0.22 + Math.sin(a*1.7) * CELL*0.14;
+      ctx.fillStyle = 'rgba(220,230,255,.55)';
+      ctx.beginPath(); ctx.ellipse(fx - 1.5, fy - 2, 2.2, 1.3, -0.6, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(fx + 1.5, fy - 2, 2.2, 1.3, 0.6, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#111'; circle(fx, fy, 1.6);
     }
   });
   // exit
@@ -787,6 +961,7 @@ function drawTomb(t, now){
     for (let x = 0; x <= cv.width; x += 12) ctx.lineTo(x, top + Math.sin(x/30 + now/250) * 5);
     ctx.lineTo(cv.width, cv.height); ctx.fill();
   }
+  drawPopups(now);
 }
 
 function banner(title, sub){
@@ -814,6 +989,7 @@ let lastFrame = performance.now();
 function loop(now){
   requestAnimationFrame(loop);
   const dt = Math.min(100, now - lastFrame); lastFrame = now;
+  if (state === 'mp'){ MP.frame(now, dt / 1000); return; }
   const running = state === 'play' && !paused && started;
   if (running){
     acc += dt;
@@ -847,7 +1023,16 @@ function turn(d){
 }
 
 document.addEventListener('keydown', e => {
+  if (state === 'mp'){
+    if (e.key === 'Escape'){ MP.leave(); showMain(); }
+    return;   // multiplayer.js handles the rest
+  }
   if (state === 'menu'){
+    if (screen === 'mp'){
+      if (e.key === 'Escape') showMain();
+      else if (e.key === 'Enter' && document.activeElement === $('mpCode')) MP.join($('mpCode').value);
+      return;
+    }
     if (screen === 'main'){
       // arrow keys move between the title-screen buttons
       const btns = [...document.querySelectorAll('.mm-btns .mm-btn')];
@@ -890,7 +1075,13 @@ cv.addEventListener('touchmove', e => {
 }, {passive:false});
 cv.addEventListener('touchend', () => touch = null);
 
-$('menuBtn').onclick = showMain;
+$('menuBtn').onclick = () => { if (state === 'mp') MP.leave(); showMain(); };
+$('shareBtn').onclick = () => MP.copyLink();
+$('mmMulti').onclick = () => showMP();
+$('mpBack').onclick = showMain;
+$('mpCreate').onclick = () => MP.host();
+$('mpJoin').onclick = () => MP.join($('mpCode').value);
+$('mpBots').onclick = () => MP.solo();
 $('modesBtn').onclick = showMenu;
 $('againBtn').onclick = () => start(mode);
 $('modesBack').onclick = showMain;
@@ -899,9 +1090,13 @@ $('mmModes').onclick = showMenu;
 $('mmHow').onclick = () => showInfo('how');
 $('mmScores').onclick = () => showInfo('scores');
 $('infoBack').onclick = showMain;
+loadHead();
 
-showMain();
+// opened from an invite link like ...?room=ABCD
+const invite = new URLSearchParams(location.search).get('room');
+if (invite) showMP(invite.toUpperCase().slice(0, 4)); else showMain();
 requestAnimationFrame(loop);
 </script>
+<script src="multiplayer.js"></script>
 </body>
 </html>
